@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>虎子教你运营</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #FF6B35;
+    --secondary: #FFD23F;
+    --accent: #06D6A0;
+    --dark: #1a1a2e;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #666;
+    --bg: #f8f6ff;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 40%, #FFD23F 100%);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(255,107,53,0.3);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: #fff;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  nav a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #fff; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 50%, #FFD23F 100%);
+    padding: 4rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 140%; height: 200%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    position: relative;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn-primary {
+    background: #fff;
+    color: #FF6B35;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+  /* Stats */
+  .stats {
+    background: #fff;
+    padding: 2rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .stats-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #FF6B35;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Section */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #FF6B35;
+    display: inline-block;
+  }
+  .see-all {
+    color: #FF6B35;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* Video Grid */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .video-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .video-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+  .video-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+  }
+  .video-thumb iframe {
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .video-thumb .thumb-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .play-btn {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .play-btn svg { width: 20px; height: 20px; fill: #FF6B35; margin-left: 3px; }
+  .video-card:hover .play-btn { transform: scale(1.1); }
+  .video-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: #FF6B35;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .video-duration {
+    position: absolute;
+    bottom: 10px; right: 10px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .video-info {
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .video-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .video-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .video-meta .views { color: #FF6B35; font-weight: 600; }
+
+  /* Placeholder thumbs */
+  .thumb-1 { background: linear-gradient(135deg, #FF6B35, #FF8C42); }
+  .thumb-2 { background: linear-gradient(135deg, #06D6A0, #0891b2); }
+  .thumb-3 { background: linear-gradient(135deg, #FFD23F, #FF6B35); }
+  .thumb-4 { background: linear-gradient(135deg, #7C3AED, #EC4899); }
+  .thumb-5 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+  .thumb-6 { background: linear-gradient(135deg, #10b981, #059669); }
+
+  .thumb-icon {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  .thumb-icon span { font-size: 2.5rem; }
+  .thumb-icon p { color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 600; }
+
+  /* Topics */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .topic-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+  .topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    border-color: #FF6B35;
+  }
+  .topic-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .topic-name { font-size: 14px; font-weight: 700; color: var(--text); }
+  .topic-count { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* About */
+  .about-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+  .about-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B35, #FFD23F);
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    border: 4px solid rgba(255,255,255,0.15);
+  }
+  .about-name {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .about-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .about-tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.8rem;
+  }
+  .tag {
+    background: rgba(255,107,53,0.2);
+    color: #FF8C42;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,107,53,0.3);
+  }
+  .yt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FF0000;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .yt-btn:hover { opacity: 0.9; }
+  .yt-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+  /* Footer */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 13px;
+  }
+  footer a { color: #FF6B35; text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: repeat(3,1fr); gap: 0.5rem; }
+    .stat-num { font-size: 1.5rem; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🐯</div>
+      <span class="logo-text">虎子教你运营</span>
+    </a>
+    <nav>
+      <a href="#videos">视频</a>
+      <a href="#topics">专题</a>
+      <a href="#about">关于我</a>
+      <a href="https://www.youtube.com/channel/UCYOEE6e0KamhCOBLLZV5Rew" target="_blank">YouTube ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-badge">🔥 每周更新干货内容</div>
+  <h1>运营知识<br>一学就会</h1>
+  <p>手把手教你掌握新媒体运营、流量增长、内容变现，让你的账号快速起飞！</p>
+  <div class="hero-btns">
+    <a href="#videos" class="btn-primary">▶ 开始学习</a>
+    <a href="https://www.youtube.com/channel/UCYOEE6e0KamhCOBLLZV5Rew" target="_blank" class="btn-secondary">订阅频道</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">100+</div>
+      <div class="stat-label">干货视频</div>
+    </div>
+    <div>
+      <div class="stat-num">5W+</div>
+      <div class="stat-label">订阅用户</div>
+    </div>
+    <div>
+      <div class="stat-num">200W+</div>
+      <div class="stat-label">累计播放</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="videos">
+  <div class="section-header">
+    <h2 class="section-title"><span class="dot"></span>最新视频</h2>
+    <a href="https://www.youtube.com/channel/UCYOEE6e0KamhCOBLLZV5Rew" class="see-all" target="_blank">查看全部 →</a>
+  </div>
+  <div class="video-grid">
+
+    <div class="video-card">
+      <div class="video-thumb thumb-1">
+        <div class="thumb-icon">
+          <span>📈</span>
+          <p>账号涨粉秘籍</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-tag">NEW</div>
+        <div class="video-duration">12:34</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">零基础如何快速涨粉？3个方法让你30天破万粉</div>
+        <div class="video-meta">
+          <span class="views">👁 2.3万</span>
+          <span>3天前</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb thumb-2">
+        <div class="thumb-icon">
+          <span>💰</span>
+          <p>内容变现方法</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-tag">热门</div>
+        <div class="video-duration">18:07</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">新媒体变现的5种模式，哪种最适合你？</div>
+        <div class="video-meta">
+          <span class="views">👁 5.8万</span>
+          <span>1周前</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb thumb-3">
+        <div class="thumb-icon">
+          <span>📱</span>
+          <p>小红书运营</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">09:52</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">小红书算法解析，搞懂这些让你的笔记上热门</div>
+        <div class="video-meta">
+          <span class="views">👁 3.1万</span>
+          <span>2周前</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb thumb-4">
+        <div class="thumb-icon">
+          <span>🎬</span>
+          <p>短视频剪辑</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">15:20</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">手机剪辑短视频教程，从0到爆款全流程</div>
+        <div class="video-meta">
+          <span class="views">👁 4.4万</span>
+          <span>3周前</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb thumb-5">
+        <div class="thumb-icon">
+          <span>🚀</span>
+          <p>抖音运营</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">22:15</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">抖音运营完整攻略，新手必看的起号秘籍</div>
+        <div class="video-meta">
+          <span class="views">👁 6.7万</span>
+          <span>1个月前</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb thumb-6">
+        <div class="thumb-icon">
+          <span>✍️</span>
+          <p>文案写作</p>
+        </div>
+        <div class="thumb-overlay">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-duration">11:40</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">爆款文案公式大全，学会这些标题点击率翻倍</div>
+        <div class="video-meta">
+          <span class="views">👁 8.2万</span>
+          <span>1个月前</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="background: #fff; padding: 0.5rem 0;">
+<div class="section" id="topics">
+  <div class="section-header">
+    <h2 class="section-title"><span class="dot"></span>热门专题</h2>
+  </div>
+  <div class="topics-grid">
+    <a href="#" class="topic-card">
+      <span class="topic-icon">📱</span>
+      <div class="topic-name">小红书运营</div>
+      <div class="topic-count">12个视频</div>
+    </a>
+    <a href="#" class="topic-card">
+      <span class="topic-icon">🎵</span>
+      <div class="topic-name">抖音起号</div>
+      <div class="topic-count">18个视频</div>
+    </a>
+    <a href="#" class="topic-card">
+      <span class="topic-icon">💰</span>
+      <div class="topic-name">内容变现</div>
+      <div class="topic-count">9个视频</div>
+    </a>
+    <a href="#" class="topic-card">
+      <span class="topic-icon">✍️</span>
+      <div class="topic-name">爆款文案</div>
+      <div class="topic-count">15个视频</div>
+    </a>
+    <a href="#" class="topic-card">
+      <span class="topic-icon">📊</span>
+      <div class="topic-name">数据分析</div>
+      <div class="topic-count">7个视频</div>
+    </a>
+    <a href="#" class="topic-card">
+      <span class="topic-icon">🎬</span>
+      <div class="topic-name">视频剪辑</div>
+      <div class="topic-count">11个视频</div>
+    </a>
+  </div>
+</div>
+</div>
+
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="avatar">🐯</div>
+    <div class="about-name">虎子</div>
+    <div class="about-desc">
+      专注新媒体运营领域5年+，帮助超过5万人实现账号从0到1的突破。
+      用最简单的方式，教你掌握运营核心技巧！
+    </div>
+    <div class="about-tags">
+      <span class="tag">新媒体运营</span>
+      <span class="tag">流量增长</span>
+      <span class="tag">内容变现</span>
+      <span class="tag">短视频</span>
+    </div>
+    <a href="https://www.youtube.com/channel/UCYOEE6e0KamhCOBLLZV5Rew" target="_blank" class="yt-btn">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+      订阅 YouTube 频道
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 虎子教你运营 · <a href="https://www.youtube.com/channel/UCYOEE6e0KamhCOBLLZV5Rew" target="_blank">YouTube</a> · 域名：zhibobikaimeiyan.dpdns.org</p>
+</footer>
+
+</body>
+</html>
